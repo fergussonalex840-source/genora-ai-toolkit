@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genora-ai-toolkit"
+version = "0.1.0"
+description = "Local prompt fixtures, deterministic response regression checks, and token cost estimates"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+authors = [{name = "Genora AI Toolkit contributors"}]
+dependencies = []
+
+[project.scripts]
+genora = "genora_toolkit.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["genora_toolkit*"]
