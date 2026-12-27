@@ -1,0 +1,2 @@
+{"id":"billing","variables":{"message":"My invoice has an incorrect amount."},"assertions":[{"op":"json_valid"},{"op":"json_equals","path":"/category","value":"billing"},{"op":"json_type","path":"/urgent","value":"boolean"}]}
+{"id":"technical","variables":{"message":"The dashboard is not loading."},"assertions":[{"op":"json_equals","path":"/category","value":"technical"},{"op":"json_exists","path":"/urgent"},{"op":"not_contains","value":"password"}]}
