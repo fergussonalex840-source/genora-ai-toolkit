@@ -37,3 +37,26 @@ class CliTests(unittest.TestCase):
         status, _, error = self.invoke(["check", "--cases", "examples/cases.jsonl", "--responses", "not-a-file.jsonl"])
         self.assertEqual(status, 2)
         self.assertIn("genora:", error)
+
+    def test_compare_exit_codes(self):
+        with tempfile.TemporaryDirectory() as work:
+            missing = Path(work) / "missing.jsonl"
+            missing.write_text("", encoding="utf-8")
+            args = ["compare", "--cases", "examples/cases.jsonl",
+                    "--baseline", "examples/responses.jsonl",
+                    "--candidate", str(missing)]
+            status, out, _ = self.invoke(args)
+            self.assertEqual(status, 1)
+            self.assertEqual(json.loads(out)["regression"], 2)
+            args[4] = str(missing)
+            status, out, _ = self.invoke(args)
+            self.assertEqual(status, 0)
+            self.assertEqual(json.loads(out)["unchanged_fail"], 2)
+            status, _, _ = self.invoke(args + ["--require-all-pass"])
+            self.assertEqual(status, 1)
+
+    def test_compare_invalid_input(self):
+        status, _, error = self.invoke(["compare", "--cases", "examples/cases.jsonl",
+            "--baseline", "not-a-file.jsonl", "--candidate", "examples/responses.jsonl"])
+        self.assertEqual(status, 2)
+        self.assertIn("genora:", error)

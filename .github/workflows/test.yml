@@ -16,3 +16,9 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - run: python -m genora_toolkit check --cases examples/cases.jsonl --responses examples/responses.jsonl
       - run: python -m genora_toolkit cost --usage examples/usage.jsonl --rates examples/rates.json
+      - run: python -m genora_toolkit compare --cases examples/cases.jsonl --baseline examples/responses.jsonl --candidate examples/responses.jsonl --require-all-pass
+      - name: Confirm synthetic regression is detected
+        run: |
+          status=0
+          python -m genora_toolkit compare --cases examples/cases.jsonl --baseline examples/responses.jsonl --candidate examples/candidate.jsonl || status=$?
+          test "$status" -eq 1

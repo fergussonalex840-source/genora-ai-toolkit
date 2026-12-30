@@ -11,7 +11,7 @@ and covered by a regression test. Describe public CLI changes in the changelog.
 ## Initial roadmap
 
 - Improve fixture validation and error diagnostics.
-- Add a comparison command for evaluating two saved response sets.
-- Explore machine-readable reporting and packaging after community feedback.
+- Explore JSON Schema checks and assertion-level comparison based on user feedback.
+- Explore JUnit and other CI report formats after community feedback.
 
 The maintainers welcome useful issues and pull requests; no response-time SLA.

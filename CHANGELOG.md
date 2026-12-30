@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0
+
+- Compare baseline and candidate response sets with explicit regressions,
+  improvements and unchanged results.
+- New optional strict quality gate (`--require-all-pass`).
+- Synthetic regression demo, CI cookbook and user-feedback issue templates.
+- Eight additional automated tests.
+
 ## 0.1.0
 
 - Strict prompt rendering with named variables.

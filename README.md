@@ -1,11 +1,13 @@
 # Genora AI Toolkit
 
+[![CI](https://github.com/fergussonalex840-source/genora-ai-toolkit/actions/workflows/test.yml/badge.svg)](https://github.com/fergussonalex840-source/genora-ai-toolkit/actions/workflows/test.yml)
+
 A small, provider-independent Python toolkit for regression-testing AI responses,
 rendering repeatable prompt fixtures, and estimating token costs locally. It is
 designed for developers who already have a way to call their AI model and want a
 reproducible, inspectable quality gate before shipping changes.
 
-**Status:** early-stage v0.1.0. No production adoption or performance claims.
+**Status:** early-stage v0.2.0. Feedback and reproducible use cases are welcome.
 Python 3.10+; zero runtime dependencies, no required API key, no telemetry.
 
 ## Quick start
@@ -70,7 +72,24 @@ Exit codes: 0 = success; 1 = at least one response failed or is missing;
 This makes the tool suitable for CI without an API call. It does not evaluate
 semantic meaning, safety, factual accuracy or model hallucinations.
 
-## 3. Estimate cost from usage logs
+## 3. Compare two runs before shipping an AI change
+
+Record a baseline and candidate from the same fixtures, for example before and
+after a prompt or model update. The included candidate deliberately introduces
+one synthetic regression so you can see how the quality gate behaves.
+
+```bash
+python -m genora_toolkit compare --cases examples/cases.jsonl --baseline examples/responses.jsonl --candidate examples/candidate.jsonl
+```
+
+Expected summary: 2 baseline passes, 1 candidate pass, 1 regression,
+1 unchanged pass. The command exits with status 1 for this example.
+The output identifies case IDs and failing assertion indices without copying raw
+responses. Exit 0 means no **new regressions**, not necessarily that every case
+passed. Use `--require-all-pass` to fail on any candidate failure.
+Invalid input exits 2. See [CI cookbook](docs/ci.md) for a working integration.
+
+## 4. Estimate cost from usage logs
 
 Supply JSONL rows with `model`, `input_tokens` and `output_tokens`, and a JSON
 object mapping model names to input/output prices **per million tokens**, in a
@@ -92,5 +111,9 @@ injection from any downstream model.
 
 ## Contributing
 
+Try the quick start and share feedback using the
+[GitHub issue tracker](https://github.com/fergussonalex840-source/genora-ai-toolkit/issues/new/choose).
+What workflow are you testing, and what did you need that the toolkit does not
+yet support? Synthetic reproductions are particularly helpful.
 See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
 MIT licensed; independent project, not affiliated with any model provider.
